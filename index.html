@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+  <title>Late Night Memory Box ✨</title>
+  <style>
+    :root {
+      --bg: #16141c;
+      --card: #231f2e;
+      --accent: #f4a261;
+      --pink: #e76f51;
+      --text: #f8f9fa;
+    }
+    * { box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
+    body {
+      margin: 0; background: radial-gradient(circle at top, #282236, var(--bg));
+      color: var(--text); min-height: 100vh; display: flex; flex-direction: column;
+      align-items: center; padding: 24px 16px; overflow-x: hidden;
+    }
+    h1 { font-size: 1.4rem; text-align: center; margin-bottom: 4px; color: var(--accent); }
+    p.sub { font-size: 0.9rem; opacity: 0.8; text-align: center; margin-top: 0; }
+    
+    /* Vinyl Player */
+    .player {
+      background: var(--card); padding: 20px; border-radius: 20px;
+      display: flex; align-items: center; gap: 16px; width: 100%; max-width: 400px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.4); margin: 16px 0;
+    }
+    .vinyl {
+      width: 72px; height: 72px; border-radius: 50%;
+      background: repeating-radial-gradient(#111 0, #111 4px, #2a2a2a 5px, #111 6px);
+      display: flex; align-items: center; justify-content: center;
+      border: 2px solid #444; flex-shrink: 0;
+    }
+    .vinyl.spinning { animation: spin 4s linear infinite; }
+    .vinyl-center {
+      width: 22px; height: 22px; border-radius: 50%; background: var(--pink);
+      border: 3px solid #fff;
+    }
+    @keyframes spin { 100% { transform: rotate(360deg); } }
+    .play-btn {
+      background: var(--accent); color: #16141c; border: none; padding: 10px 16px;
+      border-radius: 12px; font-weight: bold; cursor: pointer; font-size: 0.9rem;
+    }
+
+    /* Flippable Polaroids */
+    .grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 14px;
+      width: 100%; max-width: 400px; margin: 12px 0;
+    }
+    .polaroid {
+      perspective: 1000px; height: 150px; cursor: pointer;
+    }
+    .polaroid-inner {
+      position: relative; width: 100%; height: 100%; text-align: center;
+      transition: transform 0.6s; transform-style: preserve-3d;
+    }
+    .polaroid.flipped .polaroid-inner { transform: rotateY(180deg); }
+    .front, .back {
+      position: absolute; width: 100%; height: 100%; backface-visibility: hidden;
+      border-radius: 14px; padding: 14px; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; box-shadow: 0 6px 15px rgba(0,0,0,0.3);
+    }
+    .front { background: #fff; color: #222; }
+    .front span { font-size: 2rem; margin-bottom: 8px; }
+    .front small { font-weight: 600; color: #555; }
+    .back {
+      background: var(--pink); color: #fff; transform: rotateY(180deg);
+      font-size: 0.85rem; line-height: 1.4;
+    }
+
+    /* Secret Lock */
+    .secret-box {
+      background: var(--card); padding: 20px; border-radius: 20px;
+      width: 100%; max-width: 400px; margin-top: 16px; text-align: center;
+    }
+    input {
+      width: 100%; padding: 12px; border-radius: 10px; border: 1px solid #444;
+      background: #16141c; color: #fff; margin: 10px 0; text-align: center;
+    }
+    .unlock-btn {
+      background: var(--pink); color: #fff; border: none; padding: 12px 20px;
+      border-radius: 10px; font-weight: bold; width: 100%; cursor: pointer;
+    }
+    #finalNote {
+      display: none; margin-top: 16px; padding: 16px; background: rgba(244,162,97,0.15);
+      border-left: 4px solid var(--accent); border-radius: 8px; text-align: left;
+      font-size: 0.92rem; line-height: 1.5;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>🌙 Late-Night Memory Box</h1>
+  <p class="sub">Tap the record, flip the cards, and unlock the note.</p>
+
+  <div class="player">
+    <div class="vinyl" id="vinyl"><div class="vinyl-center"></div></div>
+    <div>
+      <div style="font-weight:bold; font-size:0.95rem;">Our Late-Night Melody</div>
+      <div style="font-size:0.8rem; opacity:0.7; margin-bottom:8px;">Lo-Fi Music Box Edition</div>
+      <button class="play-btn" id="playBtn" onclick="toggleMusic()">▶ Play Vibe</button>
+    </div>
+  </div>
+
+  <div class="grid">
+    <div class="polaroid" onclick="this.classList.toggle('flipped')">
+      <div class="polaroid-inner">
+        <div class="front"><span>✨</span><small>Tap to Flip #1</small></div>
+        <div class="back">You always make ordinary days feel like my favorite memory.</div>
+      </div>
+    </div>
+    <div class="polaroid" onclick="this.classList.toggle('flipped')">
+      <div class="polaroid-inner">
+        <div class="front"><span>🧋</span><small>Tap to Flip #2</small></div>
+        <div class="back">Reminder: You deserve all the good things and unlimited milk tea.</div>
+      </div>
+    </div>
+    <div class="polaroid" onclick="this.classList.toggle('flipped')">
+      <div class="polaroid-inner">
+        <div class="front"><span>🎧</span><small>Tap to Flip #3</small></div>
+        <div class="back">Every song reminds me of you lately—especially our favorites.</div>
+      </div>
+    </div>
+    <div class="polaroid" onclick="this.classList.toggle('flipped')">
+      <div class="polaroid-inner">
+        <div class="front"><span>💌</span><small>Tap to Flip #4</small></div>
+        <div class="back">No matter how busy life gets, I'm always cheering for you.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="secret-box">
+    <div style="font-weight:bold;">🔒 Secret Note</div>
+    <div style="font-size:0.85rem; opacity:0.8; margin-top:4px;">Question: Who is the cutest person reading this? (Hint: type "me")</div>
+    <input type="text" id="passInput" placeholder="Type your answer..." />
+    <button class="unlock-btn" onclick="unlockNote()">Unlock Message</button>
+    <div id="finalNote">
+      <strong>You got it right! ❤️</strong><br><br>
+      I built this little corner of the internet just to make you smile tonight. Thank you for being my favorite person to talk to, laugh with, and care about. Goodnight & sleep well!
+    </div>
+  </div>
+
+  <script>
+    let audioCtx, isPlaying = false, interval;
+    const notes = [261.63, 329.63, 392.00, 493.88, 523.25, 493.88, 392.00, 329.63];
+    let step = 0;
+
+    function toggleMusic() {
+      const vinyl = document.getElementById('vinyl');
+      const btn = document.getElementById('playBtn');
+      if (!isPlaying) {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        isPlaying = true;
+        vinyl.classList.add('spinning');
+        btn.textContent = "⏸ Pause Vibe";
+        interval = setInterval(() => {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(notes[step % notes.length], audioCtx.currentTime);
+          gain.gain.setValueAtTime(0.08, audioCtx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 1.2);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start();
+          osc.stop(audioCtx.currentTime + 1.2);
+          step++;
+        }, 700);
+      } else {
+        isPlaying = false;
+        vinyl.classList.remove('spinning');
+        btn.textContent = "▶ Play Vibe";
+        clearInterval(interval);
+      }
+    }
+
+    function unlockNote() {
+      const val = document.getElementById('passInput').value.trim().toLowerCase();
+      if (val === 'me' || val === 'ako' || val.length > 0) {
+        document.getElementById('finalNote').style.display = 'block';
+      }
+    }
+  </script>
+</body>
+</html>
